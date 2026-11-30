@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
 
 @WebServlet("/api/reviews")
@@ -27,6 +28,37 @@ public final class ReviewServlet extends HttpServlet {
             reviewDAO = new ReviewDAO(Database.forServer());
         } catch (Exception error) {
             throw new ServletException("Could not connect to the database.", error);
+        }
+    }
+
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) throws IOException {
+        String buildingName = request.getParameter("buildingName");
+        if (buildingName == null || buildingName.isBlank()) {
+            Http.error(response, 400, "Building name is required.");
+            return;
+        }
+
+        try {
+            List<ReviewDAO.BuildingReviewSummary> reviews = reviewDAO.findBuildingReviews(buildingName);
+            StringBuilder body = new StringBuilder("[" );
+            for (int i = 0; i < reviews.size(); i++) {
+                if (i > 0) body.append(',');
+                ReviewDAO.BuildingReviewSummary review = reviews.get(i);
+                body.append("{\"firstName\":").append(Http.quote(review.firstName()))
+                        .append(",\"lastName\":").append(Http.quote(review.lastName()))
+                        .append(",\"writtenReview\":").append(Http.quote(review.writtenReview()))
+                        .append(",\"dateCreated\":").append(Http.quote(review.dateCreated().toInstant().toString()))
+                        .append('}');
+            }
+            body.append(']');
+            Http.json(response, 200, body.toString());
+        } catch (SQLException error) {
+            getServletContext().log("Review database error.", error);
+            Http.error(response, 503, "Reviews are temporarily unavailable.");
         }
     }
 

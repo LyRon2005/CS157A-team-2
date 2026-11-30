@@ -215,6 +215,38 @@
   font-weight:600;
   margin:0;
 }
+.review-toggle {
+  margin-top:10px;
+}
+.review-toggle:disabled {
+  opacity:.65;
+  cursor:wait;
+}
+.review-card {
+  margin-top:12px;
+  padding:11px 12px;
+  border:1px solid #dce0d6;
+  border-radius:8px;
+  background:#fffdf5;
+}
+.review-meta {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 6px;
+  color:#65737c;
+  font-size:11px;
+}
+.review-meta strong {
+  color:#234c50;
+}
+.review-content,.review-empty {
+  margin:0;
+  color:#344e5e;
+  font-size:12px;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
 .review-space {
   min-height:90px;
 }
