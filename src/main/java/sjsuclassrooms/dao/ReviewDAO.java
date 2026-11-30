@@ -10,17 +10,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.List;
 
 public final class ReviewDAO {
-    public record BuildingReviewSummary(
-            String firstName,
-            String lastName,
-            String writtenReview,
-            Timestamp dateCreated
-    ) {}
-
     private final Database database;
 
     public ReviewDAO(Database database) {
@@ -154,33 +145,4 @@ public final class ReviewDAO {
             }
         }
     }
-
-    public List<BuildingReviewSummary> findBuildingReviews(String buildingName) throws SQLException {
-        String sql = """
-                SELECT u.First_Name, u.Last_Name, r.written_review, r.date_created
-                FROM Reviews r
-                JOIN BuildingReview br ON br.Review_Id = r.Review_Id
-                JOIN Building b ON b.Building_ID = br.Building_ID
-                JOIN Users u ON u.UserId = r.UserId
-                WHERE b.Building_name = ?
-                ORDER BY r.date_created DESC, r.Review_Id DESC
-                """;
-
-        List<BuildingReviewSummary> reviews = new ArrayList<>();
-        try (Connection connection = database.connect();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, buildingName);
-            try (ResultSet result = statement.executeQuery()) {
-                while (result.next()) {
-                    reviews.add(new BuildingReviewSummary(
-                            result.getString("First_Name"),
-                            result.getString("Last_Name"),
-                            result.getString("written_review"),
-                            result.getTimestamp("date_created")
-                    ));
-                }
-            }
-        }
-        return reviews;
-    }
-}
+}   
