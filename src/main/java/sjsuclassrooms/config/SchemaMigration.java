@@ -110,7 +110,10 @@ public final class SchemaMigration {
                     if (match.matches() && match.group(2).contains("`" + actual + "`")) checks.put(match.group(1), match.group(2));
                 }
             }
-            for (String name : checks.keySet()) statement.executeUpdate("ALTER TABLE " + table + " DROP CHECK `" + name.replace("`", "``") + "`");
+            // MySQL uses DROP CHECK; MariaDB uses DROP CONSTRAINT for named CHECKs.
+            String dropCheck = connection.getMetaData().getDatabaseProductName().toLowerCase(java.util.Locale.ROOT).contains("mariadb")
+                    ? "DROP CONSTRAINT " : "DROP CHECK ";
+            for (String name : checks.keySet()) statement.executeUpdate("ALTER TABLE " + table + " " + dropCheck + "`" + name.replace("`", "``") + "`");
             boolean renamed = false;
             try {
                 statement.executeUpdate("ALTER TABLE " + table + " RENAME COLUMN " + actual + " TO " + newName);
