@@ -17,12 +17,17 @@ public final class CreateTables {
         }
         // Create parent tables before tables that reference them.
         try (Connection c = database.connect(); Statement s = c.createStatement()) {
+            SchemaMigration.migrate(c);
             runSqlFile(s, "database/001_users.sql");
             runSqlFile(s, "database/002_locations.sql");
             runSqlFile(s, "database/002_buildingData.sql");
             runSqlFile(s, "database/003_reviews.sql");
+            runSqlFile(s, "database/004_review_ratings.sql");
+            runSqlFile(s, "database/005_features.sql");
+            runSqlFile(s, "database/006_courses_administration.sql");
+            runSqlFile(s, "database/007_duncan_classrooms.sql");
             // Older review tables used IDs chosen by Java. Keep rows and let MySQL assign new IDs.
-            try (var columns = c.getMetaData().getColumns(database.name(), null, "%", "Review_Id")) {
+            try (var columns = c.getMetaData().getColumns(database.name(), null, "%", "reviewID")) {
                 boolean upgrade = false;
                 while (columns.next()) {
                     if ("Reviews".equalsIgnoreCase(columns.getString("TABLE_NAME"))
@@ -30,7 +35,7 @@ public final class CreateTables {
                 }
                 if (upgrade) {
                     s.execute("SET FOREIGN_KEY_CHECKS=0");
-                    try { s.executeUpdate("ALTER TABLE Reviews MODIFY Review_Id INT NOT NULL AUTO_INCREMENT"); }
+                    try { s.executeUpdate("ALTER TABLE Reviews MODIFY reviewID INT NOT NULL AUTO_INCREMENT"); }
                     finally { s.execute("SET FOREIGN_KEY_CHECKS=1"); }
                 }
             }
@@ -46,6 +51,17 @@ public final class CreateTables {
         for (String part : sql.split(";")) {
             String command = part.trim();
             if (!command.isEmpty()) {
+                // Our ALTER scripts only add individual columns. Skip an existing column on reruns.
+                java.util.regex.Matcher addColumn = java.util.regex.Pattern.compile(
+                        "(?is)^ALTER TABLE (\\w+) ADD COLUMN (\\w+)\\s+.*"
+                ).matcher(command);
+                if (addColumn.matches()) {
+                    Connection connection = statement.getConnection();
+                    try (var columns = connection.getMetaData().getColumns(
+                            connection.getCatalog(), null, addColumn.group(1), addColumn.group(2))) {
+                        if (columns.next()) continue;
+                    }
+                }
                 statement.executeUpdate(command);
             }
         }
