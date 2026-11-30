@@ -1,4 +1,4 @@
-INSERT INTO Building (Building_ID, Building_name) VALUES
+INSERT IGNORE INTO Building (Building_ID, Building_name) VALUES
 (1, 'Administration Building'),
 (2, 'Art and Design Building'),
 (3, 'Associated Students House'),
