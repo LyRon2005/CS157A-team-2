@@ -30,7 +30,7 @@ public final class AuthService {
     // Email is stored in lowercase. The password is kept exactly as entered before hashing.
     public User signUp(Map<String, String> form) throws SQLException {
         fields(form, Set.of("studentId", "firstName", "lastName", "email", "password", "confirmPassword"));
-        String id = studentId(form), password = password(form);
+        String id = loginIdentifier(form), password = password(form);
         if (password.codePoints().allMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c)))
             invalid("password", "Password cannot contain only spaces.");
         String first = name(form, "firstName"), last = name(form, "lastName");
@@ -58,6 +58,14 @@ public final class AuthService {
     private static String studentId(Map<String, String> form) {
         String value = form.getOrDefault("studentId", "");
         if (!value.matches("[0-9]{9}")) invalid("studentId", "Student ID must contain exactly 9 digits (0–9).");
+        return value;
+    }
+
+    private static String loginIdentifier(Map<String, String> form) {
+        String value = form.getOrDefault("studentId", "").trim().toLowerCase(Locale.ROOT);
+        if (value.matches("[0-9]{9}")) return value;
+        if (value.matches("[a-z0-9_%+\\-]+(?:\\.[a-z0-9_%+\\-]+)*@sjsu\\.edu")) return value;
+        invalid("studentId", "Enter a 9-digit student ID or an @sjsu.edu email.");
         return value;
     }
     // Java counts UTF-16 units here, matching JavaScript string.length in the form.

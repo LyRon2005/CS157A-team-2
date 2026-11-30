@@ -18,10 +18,12 @@ public final class UserDAO {
     public UserDAO(Database database) { this.database = database; }
     // Find one account by its string ID. Return null if no account exists.
     // Keeping the ID as text preserves leading zeros.
-    public Credentials find(String studentId) throws SQLException {
-	String sql = "SELECT userID, first_name, last_name, sjsu_email, password_hash " + "FROM Users WHERE userID = ?";
+    public Credentials find(String identifier) throws SQLException {
+	String sql = "SELECT userID, first_name, last_name, sjsu_email, password_hash "
+                + "FROM Users WHERE userID = ? OR sjsu_email = ?";
         try (Connection c = database.connect(); PreparedStatement s = c.prepareStatement(sql)) {
-	s.setString(1,  studentId);
+	s.setString(1, identifier);
+	s.setString(2, identifier.toLowerCase(java.util.Locale.ROOT));
 	try (ResultSet rs = s.executeQuery()) {
 		if (!rs.next()) return null;
 		User user = new User(rs.getString("userID"), rs.getString("first_name"), rs.getString("last_name"), rs.getString("sjsu_email"));
