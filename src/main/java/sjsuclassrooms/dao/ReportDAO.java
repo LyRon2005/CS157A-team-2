@@ -36,28 +36,36 @@ public class ReportDAO {
                 }
             }
 
-            // will insert the report entity into the database
+            int reportId;
+            try (PreparedStatement next = conn.prepareStatement("SELECT COALESCE(MAX(reportId), 0) + 1 FROM Reports");
+                 ResultSet rs = next.executeQuery()) {
+                rs.next();
+                reportId = rs.getInt(1);
+            }
+
+            // reportId is required by the team schema.
             String sql = "INSERT INTO Reports " +
-                    "(userID, resolvedByAdminID, classroomId, buildingId, " +
+                    "(reportId, userID, resolvedByAdminID, classroomId, buildingId, " +
                     "written_report, report_status) " +
-                    "VALUES (?, NULL, ?, ?, ?, 'Pending')";
+                    "VALUES (?, ?, NULL, ?, ?, ?, 'Pending')";
 
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-                stmt.setString(1, userId);
+                stmt.setInt(1, reportId);
+                stmt.setString(2, userId);
 
                 // this makes it so that every report can only be for either a classroom or a building
                 if (type.equals("Classroom")) {
-                    stmt.setInt(2, locationId);
-                    stmt.setNull(3, Types.INTEGER);
+                    stmt.setInt(3, locationId);
+                    stmt.setNull(4, Types.INTEGER);
                 } 
                 
                 else {
-                    stmt.setNull(2, Types.INTEGER);
-                    stmt.setInt(3, locationId);
+                    stmt.setNull(3, Types.INTEGER);
+                    stmt.setInt(4, locationId);
                 }
 
-                stmt.setString(4, reportText);
+                stmt.setString(5, reportText);
                 stmt.executeUpdate();
             }
         }

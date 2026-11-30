@@ -16,6 +16,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <link href="css/building-explorer.css?v=rooms-database-20261027" rel="stylesheet" />
     <link href="css/theme.css?v=rooms-database-20261027" rel="stylesheet" />
     <link href="css/reviews.css?v=rooms-database-20261027" rel="stylesheet" />
+    <link href="css/admin.css?v=rooms-database-20261027" rel="stylesheet" />
   </head>
   <body>
     <!-- Header: guest buttons and signed-in controls. auth.js switches between them. -->
@@ -32,7 +33,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
         ><button class="primary" data-auth="signup">Sign up</button>
       </div>
       <div class="account-actions" id="member-actions" hidden>
-        <a class="my-reviews-link" href="my-reviews.html">My reviews</a><span id="member-name"></span><button id="logout">Log out</button>
+        <a class="my-reviews-link" href="my-reviews.html">My reviews</a><button id="admin-open" hidden>Admin</button><span id="member-name"></span><button id="logout">Log out</button>
       </div>
     </header>
     <!-- Main content: building search and the campus map. -->
@@ -228,7 +229,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
       <!-- Account form: JavaScript shows field errors. The server checks the same values again. -->
       <form id="auth-form" novalidate>
         <div class="auth-field">
-          <label for="student-id">Student ID</label
+          <label id="student-id-label" for="student-id">Student ID</label
           ><input
             id="student-id"
             name="studentId"
@@ -314,6 +315,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     </dialog>
     <dialog id="review-dialog" aria-labelledby="review-dialog-title"><button id="review-close" class="close" type="button" aria-label="Close review">×</button><span class="eyebrow">YOUR EXPERIENCE MATTERS</span><h2 id="review-dialog-title">Share your perspective.</h2><p id="review-target"></p><form id="review-form"><label for="review-text">What should other Spartans know?</label><textarea id="review-text" name="writtenReview" required maxlength="1000" rows="6" placeholder="Tell us about the study spaces, atmosphere, or your experience here…"></textarea><div class="editor-meta"><small>Be helpful. Be respectful. Keep personal details private.</small><output id="review-length">0 / 1,000</output></div><p class="data-note">Rate only what you experienced. N/A leaves a criterion unrated.</p><fieldset id="review-ratings" class="rating-editor" aria-label="Review ratings"></fieldset><p id="review-message" role="status"></p><button id="review-submit" type="submit" class="primary">Publish review ↗</button></form></dialog>
     <dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Delete your review?</h2><p>This permanently removes your review and its scores.</p><form method="dialog"><button value="cancel">Keep review</button><button value="delete" class="primary">Delete review</button></form></dialog>
+    <dialog id="admin-dialog" aria-labelledby="admin-title"><button id="admin-close" class="close" type="button" aria-label="Close admin panel">×</button><span class="eyebrow">ADMINISTRATION</span><h2 id="admin-title">Report queue</h2><p id="admin-message" role="status"></p><section id="admin-reports"><p>Loading reports…</p></section></dialog>
     <!-- Load the map library first, data second, and behavior scripts last. -->
     <script src="vendor/maplibre-gl.js"></script>
     <script src="data/main-scene.js?v=rooms-database-20261027"></script>
@@ -328,5 +330,6 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <script src="js/reviews.js?v=rooms-database-20261027"></script>
     <script src="js/duncan-classrooms.js?v=rooms-database-20261027"></script>
     <script src="js/building-browser.js?v=rooms-database-20261027"></script>
+    <script src="js/admin.js?v=rooms-database-20261027"></script>
   </body>
 </html>

@@ -91,7 +91,7 @@
       : /^[a-z0-9_%+@.\-]{0,254}$/i.test(next);
     if (!allowed && event.cancelable) {
       event.preventDefault();
-      fieldError(studentId, mode === "signup" ? "Only digits 0–9 are accepted, up to 9 digits." : "Enter a student ID or SJSU email.");
+      fieldError(studentId, "Only digits 0–9 are accepted, up to 9 digits.");
     }
   });
   // Reject the whole invalid paste instead of silently changing it to another student ID.
@@ -138,7 +138,7 @@
       : "Welcome back.";
     byId("auth-subtitle").textContent = signup
       ? "Create your SJSUClassrooms account."
-      : "Sign in with your 9-digit student ID or SJSU email.";
+      : "Sign in with your 9-digit student ID.";
     byId("auth-submit").textContent = signup ? "Create account" : "Sign in";
     byId("auth-switch-copy").textContent = signup
       ? "Already have an account?"
@@ -148,10 +148,10 @@
       ? "new-password"
       : "current-password";
     byId("email-note").hidden = !signup;
-    byId("student-id-label").textContent = signup ? "Student ID" : "Student ID or SJSU email";
+    byId("student-id-label").textContent = "Student ID";
     byId("student-id-hint").textContent = signup
       ? "Exactly 9 digits, including any leading zeros."
-      : "Use your 9-digit student ID, or an @sjsu.edu email for administrator access.";
+      : "Use your 9-digit student ID, including leading zeros.";
     if (signup) { studentId.setAttribute("pattern", "[0-9]{9}"); studentId.setAttribute("minlength", "9"); }
     else { studentId.removeAttribute("pattern"); studentId.removeAttribute("minlength"); }
   }
@@ -236,7 +236,7 @@
         : /^[a-z0-9_%+@.\-]{0,254}$/i.test(input.value);
       if (!allowed) {
         input.value = lastStudentId;
-        fieldError(input, mode === "signup" ? "Only digits 0–9 are accepted, up to 9 digits." : "Enter a student ID or SJSU email.");
+        fieldError(input, "Only digits 0–9 are accepted, up to 9 digits.");
         return;
       }
       lastStudentId = input.value;

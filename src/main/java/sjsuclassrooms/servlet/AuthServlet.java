@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import sjsuclassrooms.config.Database;
 import sjsuclassrooms.dao.UserDAO;
+import sjsuclassrooms.dao.AdminDAO;
 import sjsuclassrooms.model.User;
 import sjsuclassrooms.service.AuthService;
 import java.io.IOException;
@@ -19,12 +20,13 @@ import java.util.Set;
 
 public final class AuthServlet extends HttpServlet {
     private AuthService service;
+    private AdminDAO admins;
     private record Attempts(long until, int count) {}
     private final Map<String, Attempts> attempts = new HashMap<>();
 
     // Tomcat calls init once when the application starts. Load settings and build the service.
     @Override public void init() throws ServletException {
-        try { service = new AuthService(new UserDAO(Database.forServer())); }
+        try { Database database = Database.forServer(); service = new AuthService(new UserDAO(database)); admins = new AdminDAO(database); }
         catch (Exception e) { throw new ServletException("Check SJSU_CONFIG or -Dsjsu.config and Connector/J.", e); }
     }
 
@@ -103,9 +105,12 @@ public final class AuthServlet extends HttpServlet {
     private void respond(HttpServletRequest request, HttpServletResponse response, int status) throws IOException {
         User user = UserSession.current(request);
         if (user == null) { HttpSupport.json(response, status, "{\"user\":null}"); return; }
+        boolean administrator;
+        try { administrator = admins.isAdministrator(user.userId()); }
+        catch (SQLException e) { administrator = false; }
         HttpSupport.json(response, status, "{\"user\":{\"studentId\":" + HttpSupport.quote(user.userId())
                 + ",\"firstName\":" + HttpSupport.quote(user.firstName()) + ",\"lastName\":" + HttpSupport.quote(user.lastName())
-                + ",\"email\":" + HttpSupport.quote(user.sjsuEmail()) + "},\"csrfToken\":"
+                + ",\"email\":" + HttpSupport.quote(user.sjsuEmail()) + ",\"administrator\":" + administrator + "},\"csrfToken\":"
                 + HttpSupport.quote(UserSession.token(request)) + "}");
     }
 }
