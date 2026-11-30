@@ -6,13 +6,6 @@
   const message = document.getElementById("review-message");
   const viewButton = document.getElementById("view-reviews");
   const reviewsContainer = document.getElementById("building-reviews");
-  // The page uses a relative script URL (js/review.js), so do not require a
-  // leading slash when deriving the application context path.
-  const reviewScript = document.querySelector('script[src$="js/review.js"]');
-  const appContext = reviewScript
-    ? new URL(reviewScript.src).pathname.replace(/\/js\/review\.js$/, "")
-    : "";
-
   if (!form) return;
 
   // Remember which building the user selected.
@@ -76,7 +69,8 @@
     viewButton.disabled = true;
     viewButton.textContent = "Loading reviews…";
     try {
-      const response = await fetch(`${appContext}/api/reviews?buildingName=${encodeURIComponent(building.name)}`, {
+      // A relative URL stays inside the deployed /SJSUClassrooms context.
+      const response = await fetch(`api/reviews?buildingName=${encodeURIComponent(building.name)}`, {
         credentials: "same-origin"
       });
       const data = await response.json();
