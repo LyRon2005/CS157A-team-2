@@ -12,6 +12,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <link href="vendor/maplibre-gl.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/auth.css" rel="stylesheet" />
+    <link href="css/admin.css" rel="stylesheet" />
     <link href="css/campus.css" rel="stylesheet" />
   </head>
   <body>
@@ -29,7 +30,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
         ><button class="primary" data-auth="signup">Sign up</button>
       </div>
       <div class="account-actions" id="member-actions" hidden>
-        <span id="member-name"></span><button id="logout">Log out</button>
+        <span id="member-name"></span><button id="admin-open" hidden>Admin</button><button id="logout">Log out</button>
       </div>
     </header>
     <!-- Main content: building search and the campus map. -->
@@ -202,7 +203,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
       <!-- Account form: JavaScript shows field errors. The server checks the same values again. -->
       <form id="auth-form" novalidate>
         <div class="auth-field">
-          <label for="student-id">Student ID</label
+          <label id="student-id-label" for="student-id">Student ID</label
           ><input
             id="student-id"
             name="studentId"
@@ -286,6 +287,19 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
         Class project account. Email ownership is not verified.
       </p>
     </dialog>
+    <dialog id="admin-dialog" aria-labelledby="admin-title">
+      <button type="button" id="admin-close" class="close" aria-label="Close admin panel">×</button>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h2 id="admin-title">Campus controls</h2>
+      <p id="admin-message" role="status"></p>
+      <section><h3>Users</h3><div id="admin-users"></div></section>
+      <section><h3>Reviews</h3><div id="admin-reviews"></div></section>
+      <section><h3>Reports</h3><div id="admin-reports"></div></section>
+      <section><h3>Buildings</h3>
+        <form id="building-form" class="admin-inline"><input name="buildingId" placeholder="ID (blank = new)" inputmode="numeric"><input name="name" placeholder="Building name" required><button class="primary">Save building</button></form>
+        <div id="admin-buildings"></div>
+      </section>
+    </dialog>
     <!-- Load the map library first, data second, and behavior scripts last. -->
     <script src="vendor/maplibre-gl.js"></script>
     <script src="data/main-scene.js"></script>
@@ -296,7 +310,8 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <script src="js/building-photo.js"></script>
     <script src="js/campus-life.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/review.js"></script>
+    <script src="js/auth.js?v=admin2"></script>
+    <script src="js/review.js?v=admin2"></script>
+    <script src="js/admin.js?v=admin2"></script>
   </body>
 </html>

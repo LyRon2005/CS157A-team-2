@@ -48,7 +48,7 @@ public final class ReviewServlet extends HttpServlet {
             for (int i = 0; i < reviews.size(); i++) {
                 if (i > 0) body.append(',');
                 ReviewDAO.BuildingReviewSummary review = reviews.get(i);
-                body.append("{\"firstName\":").append(Http.quote(review.firstName()))
+                body.append("{\"reviewId\":").append(review.reviewId()).append(",\"firstName\":").append(Http.quote(review.firstName()))
                         .append(",\"lastName\":").append(Http.quote(review.lastName()))
                         .append(",\"writtenReview\":").append(Http.quote(review.writtenReview()))
                         .append(",\"dateCreated\":").append(Http.quote(review.dateCreated().toInstant().toString()))

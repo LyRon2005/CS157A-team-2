@@ -105,7 +105,8 @@ public final class AuthServlet extends HttpServlet {
         if (user == null) { Http.json(response, status, "{\"user\":null}"); return; }
         Http.json(response, status, "{\"user\":{\"studentId\":" + Http.quote(user.studentId())
                 + ",\"firstName\":" + Http.quote(user.firstName()) + ",\"lastName\":" + Http.quote(user.lastName())
-                + ",\"email\":" + Http.quote(user.email()) + "},\"csrfToken\":"
+                + ",\"email\":" + Http.quote(user.email()) + ",\"admin\":" + user.admin()
+                + "},\"csrfToken\":"
                 + Http.quote(UserSession.token(request)) + "}");
     }
 }

@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS Users (
     Last_Name VARCHAR(100) NOT NULL,
     Sjsu_Email VARCHAR(254) NOT NULL,
     Password VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    Is_Admin BOOLEAN NOT NULL DEFAULT FALSE,
+    Is_Suspended BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY (UserId),
     CONSTRAINT uq_users_email UNIQUE (Sjsu_Email),
     CONSTRAINT ck_users_student_id CHECK (UserId REGEXP '^[0-9]{9}$'),

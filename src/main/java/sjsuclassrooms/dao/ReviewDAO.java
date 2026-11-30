@@ -15,6 +15,7 @@ import java.util.List;
 
 public final class ReviewDAO {
     public record BuildingReviewSummary(
+            int reviewId,
             String firstName,
             String lastName,
             String writtenReview,
@@ -157,7 +158,7 @@ public final class ReviewDAO {
 
     public List<BuildingReviewSummary> findBuildingReviews(String buildingName) throws SQLException {
         String sql = """
-                SELECT u.First_Name, u.Last_Name, r.written_review, r.date_created
+                SELECT r.Review_Id, u.First_Name, u.Last_Name, r.written_review, r.date_created
                 FROM Reviews r
                 JOIN BuildingReview br ON br.Review_Id = r.Review_Id
                 JOIN Building b ON b.Building_ID = br.Building_ID
@@ -173,7 +174,7 @@ public final class ReviewDAO {
             try (ResultSet result = statement.executeQuery()) {
                 while (result.next()) {
                     reviews.add(new BuildingReviewSummary(
-                            result.getString("First_Name"),
+                            result.getInt("Review_Id"), result.getString("First_Name"),
                             result.getString("Last_Name"),
                             result.getString("written_review"),
                             result.getTimestamp("date_created")

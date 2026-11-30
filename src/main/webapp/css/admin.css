@@ -1,0 +1,7 @@
+#admin-dialog{width:min(820px,calc(100% - 28px));max-height:calc(100svh - 32px);overflow:auto;padding:30px}
+#admin-dialog section{border-top:1px solid #d9dfd5;margin-top:20px;padding-top:12px}
+#admin-dialog h3{margin:0 0 10px}
+.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0e9;font-size:13px}
+.admin-row small{display:block;color:var(--muted);margin-top:4px}
+.admin-row button,.admin-inline button{border:1px solid #d9dfd5;border-radius:7px;background:#fffdf8;padding:6px 9px;white-space:nowrap}
+.admin-inline{display:flex;gap:8px;margin-bottom:10px}.admin-inline input{min-width:0;padding:8px;border:1px solid #d9dfd5;border-radius:7px}.admin-inline input[name=name]{flex:1}

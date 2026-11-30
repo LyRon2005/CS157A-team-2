@@ -22,6 +22,7 @@ public final class CreateTables {
             runSqlFile(s, Path.of("database/002_locations.sql"));
             runSqlFile(s, Path.of("database/002_buildingData.sql"));
             runSqlFile(s, Path.of("database/003_reviews.sql"));
+            runSqlFile(s, Path.of("database/004_admin_reports.sql"));
         }
         System.out.println("Database " + database.name() + " and Users table are ready. Existing data was preserved.");
     }

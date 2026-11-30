@@ -6,7 +6,9 @@
   const message = document.getElementById("review-message");
   const viewButton = document.getElementById("view-reviews");
   const reviewsContainer = document.getElementById("building-reviews");
-  const reviewScript = document.querySelector('script[src$="/js/review.js"]');
+  // The page uses a relative script URL (js/review.js), so do not require a
+  // leading slash when deriving the application context path.
+  const reviewScript = document.querySelector('script[src$="js/review.js"]');
   const appContext = reviewScript
     ? new URL(reviewScript.src).pathname.replace(/\/js\/review\.js$/, "")
     : "";
@@ -47,6 +49,17 @@
       content.className = "review-content";
       content.textContent = review.writtenReview;
       article.append(meta, content);
+        const report = document.createElement("button");
+        report.type = "button"; report.className = "review-report"; report.textContent = "Report review";
+        report.onclick = async () => {
+          const reason = window.prompt("Why are you reporting this review?");
+          if (!reason) return;
+          const token = window.SJSUAuth?.getCsrfToken();
+          if (!token) { message.textContent = "Sign in to report a review."; return; }
+          const response = await fetch("api/reports", { method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/x-www-form-urlencoded","X-Requested-With":"SJSUClassrooms","X-CSRF-Token":token}, body:new URLSearchParams({reviewId:review.reviewId,reason}) });
+          const data = await response.json(); message.textContent = response.ok ? "Report sent to administrators." : (data.error || "Could not report review.");
+        };
+        article.append(report);
       reviewsContainer.append(article);
     }
   }

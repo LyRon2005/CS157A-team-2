@@ -50,7 +50,10 @@
     const value = input.value;
     switch (input.name) {
       case "studentId":
-        if (!/^[0-9]{9}$/.test(value)) error = "Enter exactly 9 digits (0–9). Leading zeros are kept.";
+        if (mode === "login") {
+          if (!/^(?:[0-9]{9}|[a-z0-9_%+\-]+(?:\.[a-z0-9_%+\-]+)*@sjsu\.edu)$/i.test(value.trim()))
+            error = "Enter a 9-digit student ID or an @sjsu.edu email.";
+        } else if (!/^[0-9]{9}$/.test(value)) error = "Enter exactly 9 digits (0–9). Leading zeros are kept.";
         break;
       case "firstName":
       case "lastName": {
@@ -83,9 +86,12 @@
     if (event.isComposing || event.data == null || !event.inputType.startsWith("insert")) return;
     const next = studentId.value.slice(0, studentId.selectionStart) + event.data
       + studentId.value.slice(studentId.selectionEnd);
-    if (!/^[0-9]{0,9}$/.test(next) && event.cancelable) {
+    const allowed = mode === "signup"
+      ? /^[0-9]{0,9}$/.test(next)
+      : /^[a-z0-9_%+@.\-]{0,254}$/i.test(next);
+    if (!allowed && event.cancelable) {
       event.preventDefault();
-      fieldError(studentId, "Only digits 0–9 are accepted, up to 9 digits.");
+      fieldError(studentId, mode === "signup" ? "Only digits 0–9 are accepted, up to 9 digits." : "Enter a student ID or SJSU email.");
     }
   });
   // Reject the whole invalid paste instead of silently changing it to another student ID.
@@ -132,7 +138,7 @@
       : "Welcome back.";
     byId("auth-subtitle").textContent = signup
       ? "Create your SJSUClassrooms account."
-      : "Sign in with your 9-digit student ID.";
+      : "Sign in with your 9-digit student ID or SJSU email.";
     byId("auth-submit").textContent = signup ? "Create account" : "Sign in";
     byId("auth-switch-copy").textContent = signup
       ? "Already have an account?"
@@ -142,6 +148,12 @@
       ? "new-password"
       : "current-password";
     byId("email-note").hidden = !signup;
+    byId("student-id-label").textContent = signup ? "Student ID" : "Student ID or SJSU email";
+    byId("student-id-hint").textContent = signup
+      ? "Exactly 9 digits, including any leading zeros."
+      : "Use your 9-digit student ID, or an @sjsu.edu email for administrator access.";
+    if (signup) { studentId.setAttribute("pattern", "[0-9]{9}"); studentId.setAttribute("minlength", "9"); }
+    else { studentId.removeAttribute("pattern"); studentId.removeAttribute("minlength"); }
   }
 
   // Use the server response to show the guest buttons or the signed-in user.
@@ -155,6 +167,8 @@
     byId("member-name").title = data.user
       ? `Student ID: ${data.user.studentId}`
       : "";
+    byId("admin-open").hidden = !data.user?.admin;
+    window.dispatchEvent(new CustomEvent("sjsu-account-changed", { detail: data.user }));
   }
 
   // Send a same-origin request. Cookies travel automatically; timeout does not undo a server write.
@@ -217,9 +231,12 @@
   form.addEventListener("input", (event) => {
     const input = event.target;
     if (input === studentId) {
-      if (!/^[0-9]{0,9}$/.test(input.value)) {
+      const allowed = mode === "signup"
+        ? /^[0-9]{0,9}$/.test(input.value)
+        : /^[a-z0-9_%+@.\-]{0,254}$/i.test(input.value);
+      if (!allowed) {
         input.value = lastStudentId;
-        fieldError(input, "Only digits 0–9 are accepted, up to 9 digits.");
+        fieldError(input, mode === "signup" ? "Only digits 0–9 are accepted, up to 9 digits." : "Enter a student ID or SJSU email.");
         return;
       }
       lastStudentId = input.value;
