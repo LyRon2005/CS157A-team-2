@@ -37,7 +37,7 @@ public final class ClassroomServlet extends HttpServlet {
                 HttpSupport.json(response, 200, "{\"buildingId\":" + buildingId + ",\"rooms\":[" + json + "]}");
                 return;
             }
-            if (!idText.matches("[1-9][0-9]{0,8}")) {
+            if (!idText.matches("[1-9][0-9]{0,9}")) {
                 HttpSupport.error(response, 400, "Invalid classroom ID.");
                 return;
             }

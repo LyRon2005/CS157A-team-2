@@ -116,3 +116,8 @@ body.room-overlay-open{overflow:hidden}
 #duncan-classroom.reviews-only .room-overlay-body{max-height:calc(100dvh - 180px)}
 #indoor-view #lobby-photo{height:155px}
 @media(max-width:760px){#indoor-view #lobby-photo{height:110px}#indoor-view .indoor-hero{padding:18px 0 22px}#duncan-classroom.reviews-only .room-overlay-body{max-height:calc(100dvh - 170px)}}
+
+.report-review-link { display: inline-block; margin-right: .75rem; font-size: .875rem; }
+.manage-review-link + .report-review-link { margin-left: .75rem; }
+.report-location-link { display: inline-block; margin-right: .75rem; font-size: 12px; }
+.room-community .report-location-link { margin-top: 18px; }

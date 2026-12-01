@@ -52,6 +52,11 @@
       date.dateTime=review.created;date.textContent=new Date(review.created).toLocaleDateString('en-US');info.append(name,date);head.append(make('span',review.author.slice(0,1).toUpperCase(),'avatar'),info);
       article.append(head,make('p',review.text));
       if(review.mine){const link=make('a','Manage in My reviews →','manage-review-link');link.href='my-reviews.html#review='+review.id;article.append(link);}
+      if (kind === 'classroom') {
+        const report = make('a', 'Report review', 'report-review-link');
+        report.href = 'submit-report.jsp?' + new URLSearchParams({reportType: 'Review', locationId: review.id});
+        article.append(report);
+      }
       return article;
     }
     p.load=async(reset=true)=>{
@@ -81,7 +86,7 @@
   const building=panel('building',{list:'building-reviews',status:'review-status',summary:'building-rating-summary',more:'review-more',retry:'review-retry',sort:'review-sort',write:'write-review'});
   const classroom=panel('classroom',{list:'duncan-reviews',status:'classroom-review-status',summary:'classroom-rating-summary',more:'classroom-review-more',retry:'classroom-review-retry',sort:'classroom-review-sort',write:'classroom-write-review'});
   window.ClassroomReviews={select:room=>classroom.select(room)};
-  window.addEventListener('building-selected',e=>building.select({...e.detail,...window.BUILDING_DIRECTORY[e.detail.id]}));
+  window.addEventListener('building-selected',e=>building.select({...window.BUILDING_DIRECTORY[e.detail.id], ...e.detail}));
   window.addEventListener('building-cleared',()=>{building.select(null);classroom.select(null);});
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy||!editor)return;const value=text.value.trim();if(!value){el('review-message').textContent='Write a review first.';return;}

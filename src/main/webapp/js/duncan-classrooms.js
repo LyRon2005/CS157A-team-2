@@ -52,12 +52,17 @@ window.DuncanClassrooms = (() => {
     el('duncan-features').replaceChildren();
     el('duncan-reviews').replaceChildren();
     el('duncan-search-link').href = 'classrooms';
+    el('report-classroom').hidden = true;
     try {
       const data = await api('api/classrooms?id=' + room.id);
       if (request !== version) return;
       el('duncan-status').textContent = data.room.capacity == null
         ? '' : 'Capacity: ' + data.room.capacity;
       el('duncan-search-link').href = 'classrooms?id=' + data.room.id;
+      el('report-classroom').href = 'submit-report.jsp?' + new URLSearchParams({
+        reportType: 'Classroom', locationId: data.room.id
+      });
+      el('report-classroom').hidden = false;
       for (const feature of data.room.features) {
         const card = make('div', '', 'feature-item');
         card.append(make('strong', feature.name), make('span', 'Quantity: ' + feature.quantity));

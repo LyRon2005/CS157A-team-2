@@ -3,96 +3,58 @@ package sjsuclassrooms.servlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-
 import java.io.IOException;
+import java.util.Map;
 import java.sql.SQLException;
-
+import java.sql.SQLIntegrityConstraintViolationException;
 import sjsuclassrooms.config.Database;
-import sjsuclassrooms.dao.ReportDAO;
 import sjsuclassrooms.model.User;
+import sjsuclassrooms.dao.ReportDAO;
 
 @WebServlet("/api/reports")
-
-public class ReportServlet extends HttpServlet {
-
-    private ReportDAO reportDAO;
-
+public final class ReportServlet extends HttpServlet {
+    private ReportDAO reports;
+    
+    // Initializes the report database access object when the servlet starts.
     @Override
     public void init() throws ServletException {
-        
-    	try {
-            reportDAO = new ReportDAO(Database.forServer());
-        } 
-        
-        catch (Exception e) {
-            throw new ServletException("Database connection failed.", e);
+        try {
+            reports = new ReportDAO(Database.forServer());
+        } catch (Exception error) {
+            throw new ServletException("Report configuration failed.", error);
         }
     }
 
+    // Validates the user request and submits a new report.
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-    	
-    	// checks if the current user is logged into the application
         User user = UserSession.current(request);
-
         if (user == null) {
-            HttpSupport.error(response, 401, "Please log in first to submit a report");
+            HttpSupport.error(response, 401, "Sign in to submit a report.");
             return;
         }
-
-        // checks the session token
-        if (!UserSession.validToken(request)) {
-            HttpSupport.error(response, 403, "Invalid session token.");
+        if (!UserSession.validToken(request) || !"SJSUClassrooms".equals(request.getHeader("X-Requested-With"))) {
+            HttpSupport.error(response, 403, "Invalid session token or request.");
             return;
         }
-
-        if (!"SJSUClassrooms".equals(request.getHeader("X-Requested-With"))) {
-            HttpSupport.error(response, 403, "Invalid request.");
-            return;
-        }
-
-        request.setCharacterEncoding("UTF-8");
-
-        String type = request.getParameter("reportType");
-        String location = request.getParameter("locationId");
-        String reportText = request.getParameter("reportText");
-
-        // Validate the form
-        if (!"Classroom".equals(type) && !"Building".equals(type)) {
-            HttpSupport.error(response, 400, "Choose a report type.");
-            return;
-        }
-
-        if (reportText == null || reportText.trim().isEmpty() || reportText.length() > 250) {
-            HttpSupport.error(response, 400, "The report must be less than 250 characters. ");
-            return;
-        }
-
         try {
-        	
-            int locationId = Integer.parseInt(location);
-            if (locationId <= 0) {
-                HttpSupport.error(response, 400, "Invalid location ID.");
-                return;
+            Map<String, String> form = HttpSupport.form(request);
+            ReportDAO.Target target;
+            try {
+                target = ReportDAO.Target.valueOf(form.getOrDefault("reportType", ""));
+            } catch (IllegalArgumentException error) {
+                throw new IllegalArgumentException("Choose a building, classroom, or review.");
             }
-
-            // Store report in MySQL
-            reportDAO.submitReport(
-                    user.userId(),
-                    type,
-                    locationId,
-                    reportText.trim()
-            );
-            HttpSupport.json(response, 201, "{\"message\":\"Report has been submitted successfully\"}");
-
-        } 
-        
-        catch (IllegalArgumentException e) {
-            HttpSupport.error(response, 400, e.getMessage());
-        } 
-        
-        catch (SQLException e) {
-            HttpSupport.error(response, 503, "Couldn't submit the rreport");
+            reports.submitReport(user.userId(), target, AdminForms.id(form.get("locationId")),
+                    AdminForms.text(form.get("reportText"), 250, true));
+            HttpSupport.json(response, 201, "{\"message\":\"Report submitted.\"}");
+        } catch (IllegalArgumentException error) {
+            HttpSupport.error(response, 400, error.getMessage());
+        } catch (SQLIntegrityConstraintViolationException error) {
+            HttpSupport.error(response, 409, "The report target is no longer available.");
+        } catch (SQLException error) {
+            getServletContext().log("Report submission failed.", error);
+            HttpSupport.error(response, 503, "Could not submit the report.");
         }
     }
 }

@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringJoiner;
 
-// Building and Duncan classroom reviews share validation and ownership checks.
+// Handles requests for viewing, creating, updating, and deleting reviews.
 @WebServlet("/api/reviews")
 public final class ReviewServlet extends HttpServlet {
     private ReviewDAO reviewDAO;
@@ -34,7 +34,7 @@ public final class ReviewServlet extends HttpServlet {
         }
     }
 
-    // Show reviews for the selected building. Reading does not require login.
+    // Retrieves reviews or the current user's reviews. Reading does not require login
     @Override
     protected void doGet(
             HttpServletRequest request,
@@ -59,7 +59,7 @@ public final class ReviewServlet extends HttpServlet {
             if (!sort.equals("newest") && !sort.equals("oldest")) {
                 throw new IllegalArgumentException("Invalid sort order.");
             }
-            if (!rated.exists(target, buildingId)) {
+            if (!rated.exists(target, buildingId, true)) {
                 HttpSupport.error(response, 404, "Building or classroom not found.");
                 return;
             }
@@ -132,11 +132,19 @@ public final class ReviewServlet extends HttpServlet {
         try {
             Map<String, String> form = HttpSupport.form(request, 16384);
             Target target = target(form.get("buildingId") != null ? form.get("buildingId") : form.get("buildingName"), form.get("classroomId"));
-            if (form.containsKey("buildingId") && form.containsKey("buildingName")) throw new IllegalArgumentException("Choose one target.");
+           
+            if (form.containsKey("buildingId") && form.containsKey("buildingName")) 
+                throw new IllegalArgumentException("Choose one target.");
+            
             var allowedFields = new java.util.HashSet<>(Set.of("buildingId", "buildingName", "classroomId", "writtenReview", "action", "reviewId"));
+            
             allowedFields.addAll(target.keys());
-            if (!allowedFields.containsAll(form.keySet())) throw new IllegalArgumentException("Unexpected form field.");
+            
+            if (!allowedFields.containsAll(form.keySet())) 
+                throw new IllegalArgumentException("Unexpected form field.");
+            
             var ratings = new java.util.LinkedHashMap<String,Integer>();
+            
             for (String key : target.keys()) if (form.containsKey(key)) {
                 String value = form.get(key);
                 if (!value.isEmpty() && !value.matches("[1-5]")) throw new IllegalArgumentException("Ratings must be whole numbers from 1 to 5, or left blank.");
@@ -155,7 +163,7 @@ public final class ReviewServlet extends HttpServlet {
                 // Keep support for the original form that sent a building name.
                 buildingId = reviewDAO.findBuildingId(form.get("buildingName"));
             }
-            if (buildingId < 1 || !rated.exists(target, buildingId)) {
+            if (buildingId < 1 || !rated.exists(target, buildingId, action.equals("create"))) {
                 HttpSupport.error(response, 404, "Building or classroom not found.");
                 return;
             }
@@ -185,20 +193,43 @@ public final class ReviewServlet extends HttpServlet {
 
     private void personal(HttpServletRequest request,HttpServletResponse response) throws SQLException,IOException {
         User user=UserSession.current(request);
-        if(user==null){HttpSupport.error(response,401,"Sign in to view your reviews.");return;}
+        
+        if(user==null){
+            HttpSupport.error(response,401,"Sign in to view your reviews.");
+            return;
+        }
+
         var allowed=Set.of("mine","type","offset","sort","reviewId");
         for(var entry:request.getParameterMap().entrySet())
-            if(!allowed.contains(entry.getKey())||entry.getValue().length!=1)throw new IllegalArgumentException("Invalid review filter.");
-        if(!"1".equals(request.getParameter("mine")))throw new IllegalArgumentException("Invalid review filter.");
-        String type=request.getParameter("type");if(type==null)type="all";
-        if(!Set.of("all","building","classroom").contains(type))throw new IllegalArgumentException("Invalid review type.");
+            if(!allowed.contains(entry.getKey())||entry.getValue().length!=1)
+                throw new IllegalArgumentException("Invalid review filter.");
+        
+        if(!"1".equals(request.getParameter("mine")))
+            throw new IllegalArgumentException("Invalid review filter.");
+       
+        String type=request.getParameter("type");
+        if(type==null)
+            type="all";
+        
+        if(!Set.of("all","building","classroom").contains(type))
+            throw new IllegalArgumentException("Invalid review type.");
         String sort=request.getParameter("sort");if(sort==null)sort="newest";
-        if(!Set.of("newest","oldest").contains(sort))throw new IllegalArgumentException("Invalid sort order.");
+        
+        if(!Set.of("newest","oldest").contains(sort))
+            throw new IllegalArgumentException("Invalid sort order.");
+        
         int offset=request.getParameter("offset")==null?0:Integer.parseInt(request.getParameter("offset"));
-        if(offset<0||offset>100000)throw new IllegalArgumentException("Invalid page.");
+        
+        if(offset<0||offset>100000)
+            throw new IllegalArgumentException("Invalid page.");
+
         Integer id=request.getParameter("reviewId")==null?null:readId(request.getParameter("reviewId"));
         var rows=rated.personal(user.userId(),type,offset,sort.equals("oldest"),id);
-        if(id!=null&&rows.isEmpty()){HttpSupport.error(response,404,"Your review was not found.");return;}
+        
+        if(id!=null&&rows.isEmpty()){
+            HttpSupport.error(response,404,"Your review was not found.");
+            return;
+        }
         var json=new StringJoiner(",");
         for(var row:rows.subList(0,Math.min(20,rows.size()))) {
             var review=row.review();
@@ -221,7 +252,7 @@ public final class ReviewServlet extends HttpServlet {
     }
 
     private int readId(String value) {
-        if (value == null || !value.matches("[1-9][0-9]{0,8}")) {
+        if (value == null || !value.matches("[1-9][0-9]{0,9}")) {
             throw new IllegalArgumentException("Choose a valid building, classroom or review.");
         }
         return Integer.parseInt(value);
