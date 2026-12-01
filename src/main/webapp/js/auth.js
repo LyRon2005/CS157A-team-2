@@ -4,7 +4,7 @@
  * This file sends forms to the Servlet and reads JSON responses.
  * Tomcat keeps login state in an HttpOnly cookie; do not store passwords in browser storage.
  */
-// Authentication UI only. Map behavior stays in campus-map.js; account data lives on the server.
+// The authentication UI uses the server for account and session data.
 (() => {
   const byId = (id) => document.getElementById(id);
   const dialog = byId("auth-dialog");
@@ -147,7 +147,6 @@
   // Use the server response to show the guest buttons or the signed-in user.
   function renderAccount(data) {
     csrfToken = data.csrfToken || "";
-    window.dispatchEvent(new CustomEvent("auth-changed"));
     byId("guest-actions").hidden = !!data.user;
     byId("member-actions").hidden = !data.user;
     byId("member-name").textContent = data.user
@@ -156,6 +155,7 @@
     byId("member-name").title = data.user
       ? `Student ID: ${data.user.studentId}`
       : "";
+    window.dispatchEvent(new CustomEvent("auth-changed"));
   }
 
   // Send a same-origin request. Cookies travel automatically; timeout does not undo a server write.
@@ -267,6 +267,14 @@
         mode === "signup"
           ? "Account created. You are signed in."
           : "You are signed in.";
+      const params = new URLSearchParams(location.search);
+      const reportType = params.get("reportType");
+      const locationId = params.get("locationId") || "";
+      if (params.has("signin") && ["Review", "Classroom", "Building"].includes(reportType)
+          && (locationId === "" || /^[1-9][0-9]{0,9}$/.test(locationId))) {
+        location.replace("submit-report.jsp?" + new URLSearchParams({reportType, locationId}));
+        return;
+      }
       byId("logout").focus();
     } catch (error) {
       const input = inputs.find((input) => input.name === error.field);
@@ -308,4 +316,5 @@
     if (!busy) refreshSession();
   });
   refreshSession();
+  if (new URLSearchParams(location.search).has("signin")) byId("sign-in").click();
 })();

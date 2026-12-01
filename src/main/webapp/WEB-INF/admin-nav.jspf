@@ -1,0 +1,8 @@
+<% String adminPath = (String) request.getAttribute("jakarta.servlet.forward.servlet_path"); %>
+<header class="site-header">
+  <a class="brand" href="<%= request.getContextPath() %>/"><strong>SJSU</strong> Classrooms</a>
+  <nav aria-label="Administration">
+    <a href="locations"<%= "/admin/locations".equals(adminPath) ? " aria-current=\"page\"" : "" %>>Buildings &amp; classrooms</a>
+    <a href="moderation"<%= "/admin/moderation".equals(adminPath) ? " aria-current=\"page\"" : "" %>>Reviews &amp; reports</a>
+  </nav>
+</header>

@@ -49,7 +49,7 @@
     if(request!==roomVersion)return;roomLoading=false;rooms();
   }
   function indoor(){
-    if(!building || directory?.teaching !== true || directory.roomsAvailable === false)return;
+    if(!building || !directory?.floors?.length || directory.roomsAvailable === false)return;
     document.body.classList.add('indoor-open');el('indoor-view').hidden=false;el('indoor-title').textContent=building.name;
     el('indoor-title').focus({preventScroll:true});el('indoor-view').scrollIntoView({behavior:'instant',block:'start'});
     const figure=el('lobby-photo');figure.replaceChildren();
@@ -74,9 +74,15 @@
     window.DuncanClassrooms.hide();
     roomVersion++;roomRows=[];roomLoading=false;roomError=false;building=e.detail;directory=window.BUILDING_DIRECTORY[building.id]||{floors:[]};
     const paused = directory.roomsAvailable === false;
-    el('browse-rooms').hidden=directory.teaching !== true || paused;
-    el('exploration-note').hidden=directory.teaching === true && !paused;
-    el('exploration-note').textContent=paused ? 'Room information is temporarily unavailable.' : 'Room browsing is available for teaching buildings.';
+    const hasFloors = Boolean(directory.floors?.length);
+    el('browse-rooms').hidden=!hasFloors || paused;
+    el('exploration-note').hidden=hasFloors && !paused;
+    el('exploration-note').textContent=paused ? 'Room information is temporarily unavailable.'
+      : 'No floor directory is available.';
+    const databaseId = building.databaseId === undefined ? directory.databaseId : building.databaseId;
+    const report = el('report-building');
+    report.hidden = !databaseId;
+    if (databaseId) report.href = 'submit-report.jsp?' + new URLSearchParams({reportType: 'Building', locationId: databaseId});
     el('building-data-note').textContent='';
   });
 })();

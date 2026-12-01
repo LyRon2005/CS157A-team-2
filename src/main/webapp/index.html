@@ -10,12 +10,12 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>SJSUClassrooms · Find your place</title>
     <link href="vendor/maplibre-gl.css" rel="stylesheet" />
-    <link href="css/base.css?v=rooms-database-20261027" rel="stylesheet" />
-    <link href="css/auth.css?v=rooms-database-20261027" rel="stylesheet" />
-    <link href="css/campus.css?v=rooms-database-20261027" rel="stylesheet" />
-    <link href="css/building-explorer.css?v=rooms-database-20261027" rel="stylesheet" />
-    <link href="css/theme.css?v=rooms-database-20261027" rel="stylesheet" />
-    <link href="css/reviews.css?v=rooms-database-20261027" rel="stylesheet" />
+    <link href="css/base.css?v=map-restored" rel="stylesheet" />
+    <link href="css/auth.css?v=map-restored" rel="stylesheet" />
+    <link href="css/campus.css?v=map-restored" rel="stylesheet" />
+    <link href="css/building-explorer.css?v=map-restored" rel="stylesheet" />
+    <link href="css/theme.css?v=map-restored" rel="stylesheet" />
+    <link href="css/reviews.css?v=map-restored" rel="stylesheet" />
   </head>
   <body>
     <!-- Header: guest buttons and signed-in controls. auth.js switches between them. -->
@@ -32,7 +32,12 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
         ><button class="primary" data-auth="signup">Sign up</button>
       </div>
       <div class="account-actions" id="member-actions" hidden>
-        <a class="my-reviews-link" href="my-reviews.html">My reviews</a><span id="member-name"></span><button id="logout">Log out</button>
+        <a class="my-reviews-link" href="my-reviews.html">My reviews</a>
+
+        <a id="admin-link" class="my-reviews-link" href="admin/locations" hidden>Admin</a>
+
+        <span id="member-name"></span>
+        <button id="logout">Log out</button>
       </div>
     </header>
     <!-- Main content: building search and the campus map. -->
@@ -117,7 +122,8 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
             <button id="write-review" class="primary" type="button">Write a review ↗</button>
             <button id="browse-rooms" class="rooms-action" type="button">Explore floors &amp; rooms <span>→</span></button>
           </div>
-          <p id="exploration-note" class="data-note" hidden>Reviews are open for this building. Floor and room exploration is available for teaching buildings only.</p>
+          <a id="report-building" class="report-location-link" hidden>Report an issue</a>
+          <p id="exploration-note" class="data-note" hidden>No floor directory is available.</p>
           <section class="review-section" aria-labelledby="reviews-heading">
             <div class="review-heading"><div><span class="eyebrow">SHARED BY YOUR COMMUNITY</span><h3 id="reviews-heading">Campus voices</h3></div>
               <label class="sort-label">Sort<select id="review-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
@@ -150,7 +156,6 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
           <h2 id="duncan-title" tabindex="-1"></h2></div><button id="close-classroom" type="button" aria-label="Close classroom details">×</button></header>
           <div class="room-overlay-body"><section class="room-overview" aria-label="Room information"><h3>Amenities</h3>
           <p id="duncan-status" role="status"></p>
-
           <div id="duncan-features" class="feature-grid"></div>
           </section><section class="room-community" aria-label="Room reviews"><div class="classroom-review-heading"><h3>Reviews</h3><button id="classroom-write-review" class="primary" type="button" disabled>Write a review</button></div>
           <div id="classroom-rating-summary"></div>
@@ -159,6 +164,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
           <div id="duncan-reviews"></div>
           <button id="classroom-review-more" type="button" hidden>Load more reviews</button>
           <button id="classroom-review-retry" type="button" hidden>Try again</button>
+          <a id="report-classroom" class="report-location-link" hidden>Report an issue</a>
           <a id="duncan-search-link" href="classrooms">Browse classrooms ↗</a>
           </section></div>
         </dialog>
@@ -203,7 +209,7 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
           <li>Search for a building or select one on the map.</li>
           <li>Confirm to zoom in and view available building information.</li>
           <li>Read building reviews, or sign in to share your experience.</li>
-        <li>Explore floors and room plans. Classroom reviews are coming soon.</li>
+          <li>Explore floors, room plans, and Duncan Hall classroom reviews.</li>
         </ol>
         <button class="primary" value="close">Let’s explore</button>
       </form>
@@ -316,17 +322,19 @@ Use relative asset URLs so the app works under /SJSUClassrooms/.
     <dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Delete your review?</h2><p>This permanently removes your review and its scores.</p><form method="dialog"><button value="cancel">Keep review</button><button value="delete" class="primary">Delete review</button></form></dialog>
     <!-- Load the map library first, data second, and behavior scripts last. -->
     <script src="vendor/maplibre-gl.js"></script>
-    <script src="data/main-scene.js?v=rooms-database-20261027"></script>
-    <script src="data/building-photos.js?v=rooms-database-20261027"></script>
-    <script src="data/building-directory.js?v=rooms-database-20261027"></script>
-    <script src="js/campus-time.js?v=rooms-database-20261027"></script>
-    <script src="js/building-photo.js?v=rooms-database-20261027"></script>
-    <script src="js/campus-life.js?v=rooms-database-20261027"></script>
-    <script src="js/campus-map.js?v=rooms-database-20261027"></script>
-    <script src="js/auth.js?v=rooms-database-20261027"></script>
-    <script src="js/review-criteria.js?v=rooms-database-20261027"></script>
-    <script src="js/reviews.js?v=rooms-database-20261027"></script>
-    <script src="js/duncan-classrooms.js?v=rooms-database-20261027"></script>
-    <script src="js/building-browser.js?v=rooms-database-20261027"></script>
+    <script src="data/main-scene.js?v=map-restored"></script>
+    <script src="data/building-photos.js?v=map-restored"></script>
+    <script src="data/building-directory.js?v=building-status"></script>
+    <script src="js/campus-time.js?v=map-restored"></script>
+    <script src="js/building-photo.js?v=map-restored"></script>
+    <script src="js/campus-life.js?v=map-restored"></script>
+    <script src="js/campus-map.js?v=building-status"></script>
+    <script src="js/auth.js?v=map-restored"></script>
+    <script src="js/review-criteria.js?v=map-restored"></script>
+    <script src="js/reviews.js?v=map-restored"></script>
+    <script src="js/duncan-classrooms.js?v=map-restored"></script>
+    <script src="js/building-browser.js?v=building-status"></script>
+
+    <script src="js/admin-link.js?v=readable-admin"></script>
   </body>
 </html>

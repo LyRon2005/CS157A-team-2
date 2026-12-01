@@ -1,0 +1,19 @@
+.admin-section { margin-top: 1.75rem; }
+.admin-search, .admin-editor, .inline-actions { display: flex; align-items: end; flex-wrap: wrap; gap: .5rem .75rem; }
+.admin-search { margin-block: 1rem; }
+.admin-search label, .admin-editor label { display: grid; gap: .25rem; margin: 0; }
+.admin-search label:first-of-type { flex: 1 1 16rem; max-width: 27rem; }
+.admin-search select, .admin-editor select { max-width: min(24rem, 85vw); }
+.admin-editor { padding-block: .8rem; }
+.admin-editor input[type=number], .inline-actions input[type=number] { width: 8rem; }
+.inline-actions { align-items: center; }
+.inline-actions button { white-space: nowrap; }
+.admin-section details > summary, .record-detail summary { cursor: pointer; color: var(--blue); }
+.admin-section > details { margin-top: .65rem; }
+.record-detail { min-width: 12rem; max-width: 27rem; }
+.record-detail p { margin-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.directory-table tbody th { background: transparent; }
+td, tbody th { vertical-align: top; }
+[aria-current=page] { font-weight: 750; text-decoration: underline; }
+#admin-message:not(:empty) { margin-top: .75rem; }
+.danger, .form-error { color: #9e302b; }

@@ -5,6 +5,7 @@ const buildings = geo.features.map((f) => ({
   ...f.properties,
   geometry: f.geometry,
 }));
+let databaseBuildings = [];
 let map,
   ready = false,
   current = null,
@@ -14,7 +15,7 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const duration = reduced ? 0 : 1100;
 // Remember the clicked building and ask for confirmation before moving the camera.
 function requestBuilding(id) {
-  const b = buildings.find((b) => b.id === id);
+  const b = [...buildings, ...databaseBuildings].find((b) => b.id === id);
   if (!b || current?.id === id || $("confirm-dialog").open) return;
   $("building-hover").hidden = true;
   pending = b;
@@ -37,7 +38,7 @@ $("search").oninput = () => {
   $("results").replaceChildren();
   $("no-results").hidden = true;
   if (!q) return;
-  const matches = buildings.filter(
+  const matches = [...buildings, ...databaseBuildings].filter(
     (b) =>
       b.named &&
       [b.name, ...(b.aliases || [])].join(" ").toLowerCase().includes(q),
@@ -52,6 +53,42 @@ $("search").oninput = () => {
     $("results").append(btn);
   }
 };
+// Existing footprints come from the map. MySQL also supplies buildings without a footprint.
+async function loadDatabaseBuildings() {
+  try {
+    const response = await fetch("api/buildings", {signal: AbortSignal.timeout(15000)});
+    if (!response.ok) return;
+    const {buildings: rows} = await response.json();
+    const mapped = new Map();
+    for (const building of buildings) {
+      const directory = window.BUILDING_DIRECTORY[building.id];
+      if (directory) {
+        mapped.set(directory.databaseId, building);
+      }
+    }
+
+    databaseBuildings = [];
+    for (const row of rows) {
+      const databaseId = row.databaseId;
+      const name = row.name;
+      const building = mapped.get(databaseId);
+      if (building?.named || building?.name === name) {
+        building.name = name;
+      } else {
+        // An ID can be reused after a location is deleted. Leave unrelated footprints separate.
+        if (building) building.databaseId = null;
+        databaseBuildings.push({id: "db-" + databaseId, name, named: true, databaseId});
+      }
+    }
+    if ($("search").value) $("search").oninput();
+  } catch {
+    // The bundled map and its existing search entries remain available.
+  }
+}
+
+loadDatabaseBuildings();
+window.addEventListener("pageshow", event => { if (event.persisted) loadDatabaseBuildings(); });
+
 // Walk Polygon or MultiPolygon coordinates to find the rectangle around a building.
 function bounds(b) {
   const pts = [];
@@ -81,7 +118,7 @@ function paintSelection() {
 }
 // Zoom toward the selected building and leave room for the detail panel.
 function focusBuilding() {
-  if (!ready || !current || document.body.classList.contains("indoor-open")) return;
+  if (!ready || !current?.geometry || document.body.classList.contains("indoor-open")) return;
   const w = map.getContainer().clientWidth;
   const pad =
     window.innerWidth > 1000
@@ -117,8 +154,9 @@ function selectBuilding(b) {
   $("reviews-heading").textContent = "Campus voices";
   map?.resize();
   paintSelection();
-  if (ready) {
-    selectedMarker?.remove();
+  selectedMarker?.remove();
+  selectedMarker = null;
+  if (ready && b.center) {
     const el = document.createElement("div");
     el.className = "building-label";
     el.textContent = b.named ? b.name : "Campus building";

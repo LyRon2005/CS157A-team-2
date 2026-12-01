@@ -5,6 +5,10 @@ window.showBuildingPhoto = function (building) {
   const photo = window.BUILDING_PHOTOS[building.id];
   figure.replaceChildren(); figure.hidden = true; status.hidden = false;
   status.textContent = 'Loading building image…';
+  if (!photo && !building.geometry) {
+    status.textContent = 'No building photo available.';
+    return;
+  }
   function outline(message) {
     figure.replaceChildren();
     const ns = 'http://www.w3.org/2000/svg';

@@ -1,9 +1,8 @@
-// Explicit teaching eligibility is separate from photos, review access and map colors.
+// Building IDs and floor plans are separate from photos, review access and map colors.
 window.BUILDING_DIRECTORY = {
   "W25774774": {
     "databaseId": 1,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774609": {
@@ -34,13 +33,11 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W372288906": {
     "databaseId": 3,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774691": {
@@ -79,7 +76,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774833": {
@@ -166,37 +162,31 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W411542756": {
     "databaseId": 6,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W594034896": {
     "databaseId": 7,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774741": {
     "databaseId": 8,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774742": {
     "databaseId": 9,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774740": {
     "databaseId": 10,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774674": {
@@ -219,13 +209,11 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774697": {
     "databaseId": 12,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "CL": {
@@ -278,31 +266,26 @@ window.BUILDING_DIRECTORY = {
       "source": "https://www.sjsu.edu/campusmasterplan/docs/SJSU_Facility_Development_Plan_2017.pdf#page=66",
       "rotate": true
     },
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25775903": {
     "databaseId": 14,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25790942": {
     "databaseId": 15,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774831": {
     "databaseId": 16,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774754": {
     "databaseId": 17,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "MLK": {
@@ -363,7 +346,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Open the library’s official interactive directory for current room locations."
       }
     ],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774770": {
@@ -394,7 +376,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774763": {
@@ -474,7 +455,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774647": {
@@ -497,7 +477,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "ENG": {
@@ -541,19 +520,16 @@ window.BUILDING_DIRECTORY = {
       "caption": "Engineering upper-level lobby · SJSU, 2017. Not the main entrance lobby.",
       "source": "https://www.sjsu.edu/campusmasterplan/docs/SJSU_Facility_Development_Plan_2017.pdf#page=66"
     },
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25790948": {
     "databaseId": 23,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774806": {
     "databaseId": 24,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774724": {
@@ -592,7 +568,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774784": {
@@ -615,7 +590,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774737": {
@@ -638,7 +612,6 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W1078071070": {
@@ -693,13 +666,11 @@ window.BUILDING_DIRECTORY = {
         "note": "Eight-story building confirmed by SJSU. Public floor plan not verified."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774755": {
     "databaseId": 29,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774678": {
@@ -754,13 +725,11 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W411543435": {
     "databaseId": 31,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774728": {
@@ -783,13 +752,11 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774723": {
     "databaseId": 33,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "SCI": {
@@ -828,37 +795,31 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774762": {
     "databaseId": 35,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "R7974256": {
     "databaseId": 36,
     "floors": [],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25780815": {
     "databaseId": 37,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W1078136775": {
     "databaseId": 38,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W411545037": {
     "databaseId": 39,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "R22496": {
@@ -897,19 +858,16 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774628": {
     "databaseId": 41,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "R10631685": {
     "databaseId": 42,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25774768": {
@@ -940,91 +898,76 @@ window.BUILDING_DIRECTORY = {
         "note": "Historical plan from the 2011 report. Layout and room use may have changed."
       }
     ],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W25774765": {
     "databaseId": 44,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W649334874": {
     "databaseId": 45,
     "floors": [],
-    "teaching": true,
     "explorationSource": "https://www.sjsu.edu/fdo/services/buildings/buildingaccess.php"
   },
   "W1020998411": {
     "databaseId": 46,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W1078136776": {
     "databaseId": 47,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W1078136777": {
     "databaseId": 48,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W1460567278": {
     "databaseId": 49,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W25790802": {
     "databaseId": 50,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W359599136": {
     "databaseId": 51,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W372243565": {
     "databaseId": 52,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W411544401": {
     "databaseId": 53,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W791962166": {
     "databaseId": 54,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W791962171": {
     "databaseId": 55,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W973338163": {
     "databaseId": 56,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   },
   "W973338176": {
     "databaseId": 57,
     "floors": [],
-    "teaching": false,
     "explorationSource": null
   }
 };
