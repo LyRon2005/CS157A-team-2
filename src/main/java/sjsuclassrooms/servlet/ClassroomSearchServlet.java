@@ -131,7 +131,7 @@ public class ClassroomSearchServlet extends HttpServlet {
                 + "FROM Classrooms c "
                 + "JOIN Building b ON b.buildingId = c.buildingId "
                 + "LEFT JOIN ClassroomReviews cr ON cr.classroomId = c.classroomId "
-                + "LEFT JOIN Reviews r ON r.reviewID = cr.reviewID "
+                + "LEFT JOIN Reviews r ON r.reviewID = cr.reviewID AND r.removed_at IS NULL "
                 + "LEFT JOIN Users u ON u.userID = r.userID "
                 + "WHERE c.buildingId = 20 AND c.classroomId = ? ORDER BY r.date_created DESC, r.reviewID DESC";
 
@@ -169,6 +169,8 @@ public class ClassroomSearchServlet extends HttpServlet {
                         outp.println("<hr>");
                         outp.println("<p><b>Author:</b>" + html(rs.getString("author")) + " | <b>Date:</b> " + html(rs.getString("date_created")) + "</p>");
                         outp.println("<p>" + html(rs.getString("written_review")) + "</p>");
+                        outp.println("<p><a href='submit-report.jsp?reportType=Review&amp;locationId="
+                                + rs.getInt("reviewID") + "'>Report review</a></p>");
 
                     }
                 }
